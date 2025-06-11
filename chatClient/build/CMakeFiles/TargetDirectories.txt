@@ -1,0 +1,3 @@
+/home/muy/code/网络服务课设/chatClient/build/CMakeFiles/rebuild_cache.dir
+/home/muy/code/网络服务课设/chatClient/build/CMakeFiles/edit_cache.dir
+/home/muy/code/网络服务课设/chatClient/build/CMakeFiles/chatClient.dir

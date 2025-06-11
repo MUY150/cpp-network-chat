@@ -1,0 +1,22 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/muy/code/网络服务课设/chatClient/include/Message.h
+string
+-
+cstdint
+-
+
+/home/muy/code/网络服务课设/chatClient/src/Message.cpp
+../include/Message.h
+/home/muy/code/网络服务课设/chatClient/include/Message.h
+cstring
+-
+stdexcept
+-
+
