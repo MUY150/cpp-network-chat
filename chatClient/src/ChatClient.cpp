@@ -70,7 +70,7 @@ void ChatClient::login(const std::string& username, const std::string& password)
     
     TCPSocket* tcpSocketPtr = dynamic_cast<TCPSocket*>(tcpSocket.get());
     if (tcpSocketPtr) {
-        tcpSocketPtr->send(loginRequest.serialize(), static_cast<uint32_t>(MessageType::LOGIN_REQUEST));
+        tcpSocketPtr->send(loginRequest.serialize(), (MessageType::LOGIN_REQUEST));
     }
 }
 
@@ -85,7 +85,7 @@ void ChatClient::registerUser(const std::string& username, const std::string& pa
         // 修复UDP发送方法调用
         UDPSocket* udpSocketPtr = dynamic_cast<UDPSocket*>(udpSocket.get());
         if (udpSocketPtr) {
-            udpSocketPtr->send(data, static_cast<uint32_t>(MessageType::REGISTER_REQUEST));
+            udpSocketPtr->send(data, (MessageType::REGISTER_REQUEST));
         }
         
 }
@@ -102,26 +102,6 @@ void ChatClient::logout() {
     std::cout << "用户已登出\n";
 }
 
-void ChatClient::send(const std::string& data, uint32_t messageType) const {
-    // 根据消息类型选择传输协议
-    if (messageType == static_cast<uint32_t>(MessageType::REGISTER_REQUEST) || 
-        messageType == static_cast<uint32_t>(MessageType::REGISTER_RESPONSE)) {
-        // 使用UDP发送注册相关消息
-        UDPSocket* udpSocketPtr = dynamic_cast<UDPSocket*>(udpSocket.get());
-        if (udpSocketPtr) {
-            
-            
-            // 发送UDP消息
-            udpSocketPtr->send(data, messageType);
-        }
-    } else {
-        // 使用TCP发送其他消息
-        TCPSocket* tcpSocketPtr = dynamic_cast<TCPSocket*>(tcpSocket.get());
-        if (tcpSocketPtr) {
-            tcpSocketPtr->send(data, messageType);
-        }
-    }
-}
 
 /**
  * 监听并处理各种消息的主循环
@@ -210,7 +190,7 @@ void ChatClient::sendMessage(const std::string& input) {
             // 在实际应用中，这里应该发送聊天消息
             TCPSocket* tcpSocketPtr = dynamic_cast<TCPSocket*>(tcpSocket.get());
             if (tcpSocketPtr) {
-                tcpSocketPtr->send(input, static_cast<uint32_t>(MessageType::CHAT_MESSAGE));
+                tcpSocketPtr->send(input, MessageType::CHAT_MESSAGE);
             }
         }
     }

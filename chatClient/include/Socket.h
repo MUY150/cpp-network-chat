@@ -27,7 +27,7 @@ private:
 public:
     void create() override;
     
-    void send(const std::string& data, uint32_t messageType);
+    void send(const std::string& data, MessageType messageType);
     std::string receive() ;
     int getSockfd() const noexcept override;
     void setServer(const std::string& ip, int port);
@@ -38,7 +38,7 @@ class TCPSocket : public Socket {
 public:
     void create() override;
     void connect(const std::string& ip, int port);
-    void send(const std::string& data, uint32_t messageType);
+    void send(const std::string& data, MessageType messageType);
     std::string receive();
     int getSockfd() const noexcept override;
 };

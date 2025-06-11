@@ -34,7 +34,7 @@ void TCPSocket::connect(const std::string& ip, int port) {
 
 
 
-void TCPSocket::send(const std::string& data, uint32_t messageType) {
+void TCPSocket::send(const std::string& data, MessageType messageType) {
     Message msg(messageType, data);
     std::string serialized = msg.serialize();
     
@@ -74,7 +74,7 @@ void UDPSocket::setServer(const std::string& ip, int port) {
 }
 
 // 已有的send方法保持不变
-void UDPSocket::send(const std::string& data, uint32_t messageType) {
+void UDPSocket::send(const std::string& data, MessageType messageType) {
     Message msg(messageType, data);
     std::string serialized = msg.serialize();
 

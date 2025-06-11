@@ -32,7 +32,6 @@ public:
     void messageLoop();
     void handleIncomingMessage(const Message& message);
     void sendMessage(const std::string& input);
-    void send(const std::string& data, uint32_t messageType) const;
 
 private:
     std::string serverIP;
