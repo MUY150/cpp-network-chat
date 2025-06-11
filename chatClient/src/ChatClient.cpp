@@ -66,7 +66,7 @@ void ChatClient::login(const std::string& username, const std::string& password)
 
     // 发送登录请求（通过TCP）
     std::string request = username + " " + password;
-    Message loginRequest(static_cast<uint32_t>(MessageType::LOGIN_REQUEST), request);
+    Message loginRequest(MessageType::LOGIN_REQUEST, request);
     
     TCPSocket* tcpSocketPtr = dynamic_cast<TCPSocket*>(tcpSocket.get());
     if (tcpSocketPtr) {
@@ -219,7 +219,7 @@ void ChatClient::sendMessage(const std::string& input) {
 void ChatClient::handleIncomingMessage(const Message& message) {
     // 处理不同类型的消息
     switch(message.getType()) {
-        case static_cast<uint32_t>(MessageType::REGISTER_RESPONSE): {
+        case (MessageType::REGISTER_RESPONSE): {
             // 处理注册响应
             std::string response = message.getData();
             if (response == "REGISTER_SUCCESS") {
@@ -231,7 +231,7 @@ void ChatClient::handleIncomingMessage(const Message& message) {
             }
             break;
         }
-        case static_cast<uint32_t>(MessageType::LOGIN_RESPONSE): {
+        case (MessageType::LOGIN_RESPONSE): {
             // 处理登录响应
             std::string response = message.getData();
             if (response == "LOGIN_SUCCESS") {
@@ -243,12 +243,12 @@ void ChatClient::handleIncomingMessage(const Message& message) {
             }
             break;
         }
-        case static_cast<uint32_t>(MessageType::CHAT_MESSAGE): {
+        case (MessageType::CHAT_MESSAGE): {
             // 处理聊天消息
             std::cout << "收到消息: " << message.getData() << std::endl;
             break;
         }
         default:
-            std::cerr << "未知消息类型: " << message.getType() << std::endl;
+            std::cerr << "未知的消息类型" << std::endl;
     }
 }
