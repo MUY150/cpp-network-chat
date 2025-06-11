@@ -47,7 +47,8 @@ private:
     
 public:
     // 构造函数：使用MessageType枚举参数创建消息
-    explicit Message(MessageType msgType, const std::string& msgData);
+   explicit Message(MessageType type, const std::string& data)
+        : header(type, data.size()), data(data) {}
     
     // 序列化消息为字符串格式
     std::string serialize() const;
