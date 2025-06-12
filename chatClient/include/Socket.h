@@ -7,7 +7,7 @@
 #include <sys/socket.h>  // 添加 sockaddr 结构体定义所需的头文件
 #include <netinet/in.h>   // 添加 sockaddr_in 结构体定义所需的头文件
 #include <unistd.h>       // 添加此行，引入 close 函数声明
-
+#include "Message.h"
 class Socket {
 protected:
     int sockfd;  // 套接字描述符

@@ -66,11 +66,11 @@ void ChatClient::login(const std::string& username, const std::string& password)
 
     // 发送登录请求（通过TCP）
     std::string request = username + " " + password;
-    Message loginRequest(MessageType::LOGIN_REQUEST, request);
+   
     
     TCPSocket* tcpSocketPtr = dynamic_cast<TCPSocket*>(tcpSocket.get());
     if (tcpSocketPtr) {
-        tcpSocketPtr->send(loginRequest.serialize(), (MessageType::LOGIN_REQUEST));
+        tcpSocketPtr->send(request, (MessageType::LOGIN_REQUEST));
     }
 }
 
@@ -163,6 +163,7 @@ void ChatClient::messageLoop() {
         if (FD_ISSET(tcpFd, &readSet)) {
             std::string chatMsg = tcpSocketPtr->receive();
             if (!chatMsg.empty()) {
+                std::cout << "接收到TCP消息: " << chatMsg.size()<< "\n";
                 Message chatMessage = Message::deserialize(chatMsg);
                 handleIncomingMessage(chatMessage);
             }

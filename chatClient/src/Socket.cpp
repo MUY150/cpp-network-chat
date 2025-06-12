@@ -37,6 +37,8 @@ void TCPSocket::connect(const std::string& ip, int port) {
 void TCPSocket::send(const std::string& data, MessageType messageType) {
     Message msg(messageType, data);
     std::string serialized = msg.serialize();
+
+    std::cout << "Sending message: " << serialized << std::endl;
     
     if (::send(sockfd, serialized.c_str(), serialized.size(), 0) < 0) {
         throw std::runtime_error("TCP send failed");
@@ -44,15 +46,60 @@ void TCPSocket::send(const std::string& data, MessageType messageType) {
 }
 
 std::string TCPSocket::receive() {
-    char buffer[1024];
-    ssize_t bytesReceived = ::recv(sockfd, buffer, sizeof(buffer) - 1, 0);
+    // 存储接收的数据
+    std::string totalData;
+    const int bufferSize = 1024;
+    char buffer[bufferSize];
     
+    // 获取消息头部所需的数据量
+    static const size_t headerSize = sizeof(MessageHeader);
+    
+    // 第一次接收 - 至少接收消息头部
+    ssize_t bytesReceived = ::recv(sockfd, buffer, headerSize, 0);
     if (bytesReceived < 0) {
         throw std::runtime_error("TCP receive failed");
     }
     
-    buffer[bytesReceived] = '\0';
-    return std::string(buffer);
+    // 如果没有数据，直接返回空字符串
+    if (bytesReceived == 0) {
+        return "";
+    }
+    
+    // 添加首次接收到的数据
+    totalData.append(buffer, bytesReceived);
+    
+    // 如果已经接收到完整的头部，解析消息长度
+    while (totalData.size() >= headerSize) {
+        // 解析消息头部
+        const MessageHeader* header = reinterpret_cast<const MessageHeader*>(totalData.c_str());
+        size_t messageLength = header->getLength();
+        
+        // 计算还需要接收的数据量
+        size_t remainingDataSize = messageLength - (totalData.size() - headerSize);
+        
+        // 如果还有数据需要接收
+        while (remainingDataSize > 0) {
+            size_t recvSize = (remainingDataSize > bufferSize) ? bufferSize : remainingDataSize;
+            bytesReceived = ::recv(sockfd, buffer, recvSize, 0);
+            if (bytesReceived <= 0) {
+                break;
+            }
+            totalData.append(buffer, bytesReceived);
+            remainingDataSize -= bytesReceived;
+        }
+        
+        // 如果无法继续接收更多数据，退出循环
+        if (bytesReceived <= 0) {
+            break;
+        }
+        
+        // 如果当前消息已经完整，退出循环
+        if (totalData.size() >= headerSize + messageLength) {
+            break;
+        }
+    }
+    
+    return totalData;
 }
 
 int TCPSocket::getSockfd() const noexcept {
