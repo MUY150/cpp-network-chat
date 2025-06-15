@@ -38,7 +38,7 @@ void TCPSocket::send(const std::string& data, MessageType messageType) {
     Message msg(messageType, data);
     std::string serialized = msg.serialize();
 
-    std::cout << "Sending message: " << serialized << std::endl;
+    //std::cout << "Sending message: " << serialized << std::endl;
     
     if (::send(sockfd, serialized.c_str(), serialized.size(), 0) < 0) {
         throw std::runtime_error("TCP send failed");
@@ -47,6 +47,7 @@ void TCPSocket::send(const std::string& data, MessageType messageType) {
 
 std::string TCPSocket::receive() {
     // 存储接收的数据
+    //std::cout << "【调试】TCPSocket::receive() 函数开始执行\n";
     std::string totalData;
     const int bufferSize = 1024;
     char buffer[bufferSize];
@@ -55,13 +56,19 @@ std::string TCPSocket::receive() {
     static const size_t headerSize = sizeof(MessageHeader);
     
     // 第一次接收 - 至少接收消息头部
-    ssize_t bytesReceived = ::recv(sockfd, buffer, headerSize, 0);
+    ssize_t bytesReceived = ::recv(sockfd, buffer, headerSize, MSG_DONTWAIT); // 使用非阻塞标志
     if (bytesReceived < 0) {
-        throw std::runtime_error("TCP receive failed");
+        if (errno == EAGAIN || errno == EWOULDBLOCK) {
+            // 非阻塞套接字没有可用数据时返回空字符串
+            std::cerr << "[警告] TCP 连接无可用数据，稍后重试\n";
+            return "";
+        }
+        throw std::runtime_error("TCP receive failed: " + std::string(strerror(errno)));
     }
     
-    // 如果没有数据，直接返回空字符串
+    // 如果没有数据，直接返回空字符串（可能是连接关闭）
     if (bytesReceived == 0) {
+        std::cerr << "[警告] TCP 连接已关闭，无数据可读\n";
         return "";
     }
     
@@ -80,7 +87,7 @@ std::string TCPSocket::receive() {
         // 如果还有数据需要接收
         while (remainingDataSize > 0) {
             size_t recvSize = (remainingDataSize > bufferSize) ? bufferSize : remainingDataSize;
-            bytesReceived = ::recv(sockfd, buffer, recvSize, 0);
+            bytesReceived = ::recv(sockfd, buffer, recvSize, MSG_DONTWAIT);
             if (bytesReceived <= 0) {
                 break;
             }
@@ -98,7 +105,7 @@ std::string TCPSocket::receive() {
             break;
         }
     }
-    
+    //std::cout << "调试：函数 receive() 结束\n";
     return totalData;
 }
 

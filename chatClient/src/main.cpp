@@ -1,8 +1,8 @@
-#include "ChatClient.h"
 #include <iostream>
 #include <memory>
 #include "Message.h"
 #include "UIManager.h"
+#include "ChatClient.h"
 
 int main() {
     try {

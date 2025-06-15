@@ -10,11 +10,17 @@ enum class MessageType : uint32_t {
     REGISTER_RESPONSE,         // 注册响应
     LOGIN_REQUEST,             // 登录请求
     LOGIN_RESPONSE,            // 登录响应
+    LOGOUT_REQUEST,            // 登出请求
     CHAT_MESSAGE,              // 聊天消息
     USER_JOINED,               // 用户加入通知
     USER_LIST,                 // 用户列表请求/响应
     PRIVATE_MESSAGE,           // 私人消息
-    ERROR_MESSAGE              // 错误消息
+    ERROR_MESSAGE,             // 错误消息
+    SYSTEM_MESSAGE,            // 系统消息
+    CREATE_GROUP_REQUEST,      // 创建群组请求
+    CREATE_GROUP_RESPONSE,     // 创建群组响应
+    ADD_GROUP_MEMBER_REQUEST,  // 加入群组成员请求  
+    QUIT_GROUP_REQUEST,             //退出群组请求
 };
 
 // 消息头部结构，用于存储消息的元信息
