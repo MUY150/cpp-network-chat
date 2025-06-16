@@ -20,7 +20,8 @@ enum class MessageType : uint32_t {
     CREATE_GROUP_REQUEST,      // 创建群组请求
     CREATE_GROUP_RESPONSE,     // 创建群组响应
     ADD_GROUP_MEMBER_REQUEST,  // 加入群组成员请求  
-    QUIT_GROUP_REQUEST,             //退出群组请求
+    GroupMemberList,            // 群组成员列表
+    QUIT_GROUP_REQUEST,            //退出群组请求
 };
 
 // 消息头部结构，用于存储消息的元信息

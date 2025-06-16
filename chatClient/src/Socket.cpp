@@ -38,8 +38,6 @@ void TCPSocket::send(const std::string& data, MessageType messageType) {
     Message msg(messageType, data);
     std::string serialized = msg.serialize();
 
-    //std::cout << "Sending message: " << serialized << std::endl;
-    
     if (::send(sockfd, serialized.c_str(), serialized.size(), 0) < 0) {
         throw std::runtime_error("TCP send failed");
     }
@@ -47,7 +45,6 @@ void TCPSocket::send(const std::string& data, MessageType messageType) {
 
 std::string TCPSocket::receive() {
     // 存储接收的数据
-    //std::cout << "【调试】TCPSocket::receive() 函数开始执行\n";
     std::string totalData;
     const int bufferSize = 1024;
     char buffer[bufferSize];
@@ -105,7 +102,6 @@ std::string TCPSocket::receive() {
             break;
         }
     }
-    //std::cout << "调试：函数 receive() 结束\n";
     return totalData;
 }
 

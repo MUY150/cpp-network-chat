@@ -118,10 +118,6 @@ void ChatClient::requestContactList() {
     Message request(MessageType::USER_LIST, "REQUEST_CONTACTS");
     TCPSocket* tcpSocketPtr = dynamic_cast<TCPSocket*>(tcpSocket.get());
     if (tcpSocketPtr) {
-        std::cout << "【调试】正在发送获取联系人列表请求...（套接字描述符：" 
-                  << tcpSocketPtr->getSockfd() << "）\n";
-        std::cout << "【调试】消息内容: " << request.getData() 
-                  << "，消息类型: " << static_cast<int>(request.getType()) << "\n";
         
         tcpSocketPtr->send(request.serialize(), MessageType::USER_LIST);
     }

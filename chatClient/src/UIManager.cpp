@@ -27,25 +27,25 @@ void UIManager::displayMenu() {
     }
 }
 void UIManager::displayMainMenu() {
-    std::cout << "\n==============================" << std::endl
-    << "欢迎使用分布式聊天系统" << std::endl
-    << "==============================" << std::endl
-    <<"1. 登录" << std::endl
-    << "2. 注册" << std::endl
-    << "0. 退出系统" << std::endl
-    << "==============================" << std::endl
-    << "请选择(1/2/0): ";
+    // std::cout << "\n==============================" << std::endl
+    // << "欢迎使用分布式聊天系统" << std::endl
+    // << "==============================" << std::endl
+    // <<"1. 登录" << std::endl
+    // << "2. 注册" << std::endl
+    // << "0. 退出系统" << std::endl
+    // << "==============================" << std::endl
+    // << "请选择(1/2/0): ";
 }
 
 void UIManager::displayChatMenu() {
-    std::cout << "\n========= 聊天主菜单 =========" << std::endl;
-    std::cout << "1. 查看当前在线联系人" << std::endl;
-    std::cout << "2. 发起私聊" << std::endl;
-    std::cout << "3. 加入群聊" << std::endl;
-    std::cout << "4. 返回主界面" << std::endl;
-    std::cout << "5. 创建群组" << std::endl;
-    std::cout << "==============================" << std::endl;
-    std::cout << "请选择(1/2/3/4/5): ";
+    // std::cout << "\n========= 聊天主菜单 =========" << std::endl;
+    // std::cout << "1. 查看当前在线联系人" << std::endl;
+    // std::cout << "2. 发起私聊" << std::endl;
+    // std::cout << "3. 加入群聊" << std::endl;
+    // std::cout << "4. 返回主界面" << std::endl;
+    // std::cout << "5. 创建群组" << std::endl;
+    // std::cout << "==============================" << std::endl;
+    // std::cout << "请选择(1/2/3/4/5): ";
 }
 
 void UIManager::displayContacts(const std::vector<std::string>& onlineUsers, const std::vector<std::string>& groupList) {
