@@ -33,6 +33,8 @@ public:
     void logout();
     void registerUser(const std::string& username, const std::string& password);
     void createGroup(const std::string& groupName);
+    void joinGroup(const std::string& groupName);
+    void quitGroup(const std::string& groupName);
     /**
      * @brief 运行客户端主循环
      * 
@@ -49,6 +51,7 @@ public:
     void sendPrivateMessage(const std::string& target, const std::string& content);
     void sendGroupMessage(const std::string& group, const std::string& content);
     void requestContactList();
+    void groupMemberList(const std::string& group);
 
     // 消息处理循环
     void messageLoop(); // 消息循环函数

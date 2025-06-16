@@ -27,25 +27,25 @@ void UIManager::displayMenu() {
     }
 }
 void UIManager::displayMainMenu() {
-    // std::cout << "\n==============================" << std::endl
-    // << "欢迎使用分布式聊天系统" << std::endl
-    // << "==============================" << std::endl
-    // <<"1. 登录" << std::endl
-    // << "2. 注册" << std::endl
-    // << "0. 退出系统" << std::endl
-    // << "==============================" << std::endl
-    // << "请选择(1/2/0): ";
+    std::cout << "\n==============================" << std::endl
+    << "欢迎使用分布式聊天系统" << std::endl
+    << "==============================" << std::endl
+    <<"1. 登录" << std::endl
+    << "2. 注册" << std::endl
+    << "0. 退出系统" << std::endl
+    << "==============================" << std::endl
+    << "请选择(1/2/0): ";
 }
 
 void UIManager::displayChatMenu() {
-    // std::cout << "\n========= 聊天主菜单 =========" << std::endl;
-    // std::cout << "1. 查看当前在线联系人" << std::endl;
-    // std::cout << "2. 发起私聊" << std::endl;
-    // std::cout << "3. 加入群聊" << std::endl;
-    // std::cout << "4. 返回主界面" << std::endl;
-    // std::cout << "5. 创建群组" << std::endl;
-    // std::cout << "==============================" << std::endl;
-    // std::cout << "请选择(1/2/3/4/5): ";
+    std::cout << "\n========= 聊天主菜单 =========" << std::endl;
+    std::cout << "1. 查看当前在线联系人" << std::endl;
+    std::cout << "2. 发起私聊" << std::endl;
+    std::cout << "3. 加入群聊" << std::endl;
+    std::cout << "4. 创建群组" << std::endl;
+    std::cout << "0. 退出登陆" << std::endl;
+    std::cout << "==============================" << std::endl;
+    std::cout << "请选择(1/2/3/4/0): ";
 }
 
 void UIManager::displayContacts(const std::vector<std::string>& onlineUsers, const std::vector<std::string>& groupList) {
@@ -205,6 +205,8 @@ void UIManager::handleUserInput(const std::string& input) {
                             
                             if (groupIndex > 0 && groupIndex <= static_cast<int>(updatedGroupList.size())) {
                                 const std::string& groupName = updatedGroupList[groupIndex - 1];
+                                //向服务器发送加入群组请求
+                                m_client.joinGroup(groupName);
                                 displayGroupChatInterface(groupName);
                                 setState(UIState::GROUP_CHAT_ACTIVE);
                                 m_currentChatTarget = groupName;
@@ -218,15 +220,7 @@ void UIManager::handleUserInput(const std::string& input) {
                         }
                         break;
                     }
-                    
                     case 4: {
-                        setState(UIState::UNLOGGED_IN);
-                        onLogout();
-                        displayMainMenu();
-                        break;
-                    }
-                    
-                    case 5: {
                         // 创建新群组
                         std::string groupName;
                         std::cout << "请输入新群组名称: ";
@@ -234,9 +228,19 @@ void UIManager::handleUserInput(const std::string& input) {
                         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                         
                         m_client.createGroup(groupName);
+                        m_currentChatTarget = groupName;
                         std::cout << "已发送群组创建请求: " << groupName << std::endl;
                         break;
                     }
+                    
+                    case 0: {
+                        setState(UIState::UNLOGGED_IN);
+                        onLogout();
+                        displayMainMenu();
+                        break;
+                    }
+                    
+                    
                     
                     default:
                         std::cout << "无效的选择，请重新输入。\n";
@@ -264,6 +268,9 @@ void UIManager::handleUserInput(const std::string& input) {
         case UIState::GROUP_CHAT_ACTIVE: {
                 if (input == "\\q") {
                     setState(UIState::LOGGED_IN);
+                    //向服务器发送退出群聊请求
+                    m_client.quitGroup(m_currentChatTarget);
+                    m_currentChatTarget.clear();
                     displayMenu();
                 } else if (!input.empty()) {
                     // 发送群组消息
@@ -283,6 +290,9 @@ void UIManager::onLoginSuccess() {
 
 void UIManager::onLogout() {
     // 清除本地会话等
+    m_currentChatTarget.clear();
+    //发送登出请求
+    m_client.logout();
 }
 std::string UIManager::getCurrentChatTarget()const{
     return m_currentChatTarget;

@@ -284,10 +284,20 @@ void ChatClient::handleIncomingMessage(const Message& message) {
             // 处理创建群组响应消息
             
             std::cout << "群组创建成功\n";
-            requestContactList();
+           
             uiManager->setState(UIState::GROUP_CHAT_ACTIVE);
             uiManager->displayGroupChatInterface(uiManager->getCurrentChatTarget());
             break;
+        }
+        case MessageType::GROUP_MEMBER_LIST: {
+            // 处理用户加入群组消息
+            std::cout << "群组成员： " << message.getData() << std::endl;
+            break;
+        case MessageType::ERROR_MESSAGE: {
+            // 处理错误消息
+            std::cout << "错误消息： " << message.getData() << std::endl;
+            break;
+        }
         }
         
         default:
@@ -403,3 +413,14 @@ void ChatClient::sendMessage(const std::string& content,const MessageType type){
 }
 
 
+void ChatClient::groupMemberList(const std::string& group){
+    // 构建群组成员列表请求
+    sendMessage(group,MessageType::GROUP_MEMBER_LIST);
+}
+void ChatClient::quitGroup( const std::string&gruopName){
+    sendMessage(gruopName,MessageType::QUIT_GROUP_REQUEST);
+}
+
+void ChatClient::joinGroup(const std::string& groupName){
+    sendMessage(groupName,MessageType::ADD_GROUP_MEMBER_REQUEST);
+}
