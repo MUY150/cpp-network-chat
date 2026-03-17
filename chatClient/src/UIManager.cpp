@@ -81,7 +81,7 @@ void UIManager::displayGroupChatInterface(const std::string& group) {
     std::cout << "\n==============================" << std::endl
          << "群组聊天界面 - 群组: " << group << std::endl
          << "==============================" << std::endl
-         << "输入消息并按回车发送，输入\"/back\"返回主菜单" << std::endl;
+         << "输入消息并按回车发送，输入\"\\q\"返回主菜单" << std::endl;
 }
 
 UIState UIManager::getState() const {
@@ -188,11 +188,11 @@ void UIManager::handleUserInput(const std::string& input) {
                     }
                     
                     case 3: {
-                        m_client.requestContactList();
+                        
                         const auto& updatedOnlineUsers = m_client.getOnlineUsers();
                         const auto& updatedGroupList = m_client.getGroupList();
                         
-                        //displayContacts(updatedOnlineUsers, updatedGroupList);
+                        displayContacts(updatedOnlineUsers, updatedGroupList);
                         
                         std::cout << "请选择群组编号: ";
                         std::string groupNum;

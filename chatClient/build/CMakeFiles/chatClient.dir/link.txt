@@ -1,1 +1,0 @@
-/usr/bin/c++     CMakeFiles/chatClient.dir/src/ChatClient.cpp.o CMakeFiles/chatClient.dir/src/Message.cpp.o CMakeFiles/chatClient.dir/src/Socket.cpp.o CMakeFiles/chatClient.dir/src/UIManager.cpp.o CMakeFiles/chatClient.dir/src/main.cpp.o  -o chatClient  -lpthread -lpthread 

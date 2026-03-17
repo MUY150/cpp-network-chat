@@ -1,0 +1,40 @@
+# Build directories
+build/
+**/build/
+
+# Compiled Object files
+*.o
+*.obj
+
+# Executables (only in build directories)
+**/build/chatClient
+**/build/chatserver
+*.exe
+*.app
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+Makefile2
+*.cmake
+!CMakeLists.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Project specific - reports and temp files
+报告.docx
+报告.md
+~$报告.docx
+*.pdf
+*.docx

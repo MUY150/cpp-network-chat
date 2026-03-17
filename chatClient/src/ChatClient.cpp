@@ -223,7 +223,7 @@ void ChatClient::handleIncomingMessage(const Message& message) {
                     std::cout << "[群组: " << groupName << "] " << senderName << ": " << messageContent << std::endl;
                 } else {
                     // 只包含用户名
-                    std::cout << "用户 " << userAndGroup << " 发来: " << messageContent << std::endl;
+                    std::cout << "【群消息】 " << userAndGroup << " : " << messageContent << std::endl;
                 }
             } else {
                 // 格式不正确的情况
